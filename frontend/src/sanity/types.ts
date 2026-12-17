@@ -409,7 +409,17 @@ export interface AnnouncementBarData {
   link?: string | null;
 }
 
+/** Seizoensheader: brede afbeeldingsstrook bovenaan elke pagina (kerst, Pasen …). */
+export interface SeasonalHeaderData {
+  enabled?: boolean | null;
+  url?: string | null;
+  alt?: string | null;
+  width?: number | null;
+  height?: number | null;
+}
+
 export interface SiteSettingsData {
+  seasonalHeader?: SeasonalHeaderData | null;
   mainNav?: Array<Cta & { _key: string }> | null;
   headerSecondaryCta?: Cta | null;
   headerPrimaryCta?: Cta | null;
