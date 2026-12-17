@@ -20,7 +20,7 @@ export const siteSettings = defineType({
       name: 'seasonalHeader',
       title: 'Seizoensheader',
       description:
-        'Brede afbeelding helemaal bovenaan elke pagina, bv. een kerstheader. Formaat 3810 × 210 px (SVG of PNG). Op kleine schermen valt een stukje van de zijkanten weg; zet het belangrijkste in het midden.',
+        'Brede afbeelding als achtergrond van de menubalk, op elke pagina, bv. een kerstheader. Formaat 3810 × 210 px (SVG of PNG). De linkerkant hangt links, de rechterkant rechts; het midden valt op smalle schermen weg.',
       type: 'object',
       group: 'seasonal',
       fields: [
@@ -48,6 +48,21 @@ export const siteSettings = defineType({
               const parent = context.parent as {enabled?: boolean} | undefined
               return parent?.enabled && !image?.asset ? 'Kies een afbeelding, of zet Tonen uit' : true
             }),
+        }),
+        defineField({
+          name: 'smallScreen',
+          title: 'Op telefoon en tablet',
+          description: 'De versiering valt op kleine schermen achter logo en menuknop.',
+          type: 'string',
+          initialValue: 'vol',
+          options: {
+            layout: 'radio',
+            list: [
+              {title: 'Vol: zoals op de computer', value: 'vol'},
+              {title: 'Zacht: gedimd, zodat logo en menu rustiger ogen', value: 'zacht'},
+              {title: 'Verborgen: alleen op grote schermen tonen', value: 'verborgen'},
+            ],
+          },
         }),
       ],
     }),

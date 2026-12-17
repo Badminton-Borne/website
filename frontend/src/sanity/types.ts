@@ -409,8 +409,12 @@ export interface AnnouncementBarData {
   link?: string | null;
 }
 
-/** Seizoensheader: brede afbeeldingsstrook bovenaan elke pagina (kerst, Pasen …). */
+/** Seizoensheader op kleine schermen: vol (standaard), zacht (gedimd achter de tekst) of verborgen. */
+export type SeasonalSmallStyle = "vol" | "zacht" | "verborgen";
+
+/** Seizoensheader: brede afbeelding als achtergrond van de menubalk (kerst, Pasen …). */
 export interface SeasonalHeaderData {
+  smallScreen?: SeasonalSmallStyle | null;
   enabled?: boolean | null;
   url?: string | null;
   alt?: string | null;

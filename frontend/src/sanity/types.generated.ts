@@ -329,6 +329,7 @@ export type SiteSettings = {
       alt?: string;
       _type: "image";
     };
+    smallScreen?: "vol" | "zacht" | "verborgen";
   };
   announcement?: {
     enabled?: boolean;
@@ -2500,7 +2501,7 @@ export type NEWS_SLUGS_QUERY_RESULT = Array<string>;
 
 // Source: ../frontend/src/sanity/queries.ts
 // Variable: SETTINGS_QUERY
-// Query: *[_id == "siteSettings"][0]{  mainNav[]{_key, label, href},  headerSecondaryCta{label, href},  headerPrimaryCta{label, href},  seasonalHeader{enabled, "url": image.asset->url, "alt": image.alt, "width": image.asset->metadata.dimensions.width, "height": image.asset->metadata.dimensions.height},  announcement{enabled, text, linkLabel, link},  footerTagline,  footerColumns[]{_key, title, links[]{_key, label, href}},  contactTitle,  "locations": *[_type == "location"] | order(sortOrder asc, name asc){    _id, name, street, city, mapsUrl  },  email,  phone,  socialLinks[]{_key, label, href},  legalLinks[]{_key, label, href},  copyright,  stickyBarCta{label, href},  stickyBarMicrocopy,  defaultSeo{title, description, ogImage{"asset": asset->{url}}}}
+// Query: *[_id == "siteSettings"][0]{  mainNav[]{_key, label, href},  headerSecondaryCta{label, href},  headerPrimaryCta{label, href},  seasonalHeader{enabled, smallScreen, "url": image.asset->url, "alt": image.alt, "width": image.asset->metadata.dimensions.width, "height": image.asset->metadata.dimensions.height},  announcement{enabled, text, linkLabel, link},  footerTagline,  footerColumns[]{_key, title, links[]{_key, label, href}},  contactTitle,  "locations": *[_type == "location"] | order(sortOrder asc, name asc){    _id, name, street, city, mapsUrl  },  email,  phone,  socialLinks[]{_key, label, href},  legalLinks[]{_key, label, href},  copyright,  stickyBarCta{label, href},  stickyBarMicrocopy,  defaultSeo{title, description, ogImage{"asset": asset->{url}}}}
 export type SETTINGS_QUERY_RESULT =
   | {
       mainNav: null;
@@ -2568,6 +2569,7 @@ export type SETTINGS_QUERY_RESULT =
       } | null;
       seasonalHeader: {
         enabled: boolean | null;
+        smallScreen: "verborgen" | "vol" | "zacht" | null;
         url: string | null;
         alt: string | null;
         width: number | null;
@@ -2637,6 +2639,6 @@ declare module "@sanity/client" {
     '*[_type == "newsArticle"] | order(publishedAt desc){\n  _id, title, "slug": slug.current, publishedAt, excerpt, category, featured,\n  coverImage{alt, hotspot, crop, "asset": asset->{_id, url, metadata{lqip, dimensions}}}\n}': NEWS_LIST_QUERY_RESULT;
     '*[_type == "newsArticle" && slug.current == $slug][0]{\n  _id, title, "slug": slug.current, publishedAt, excerpt, category, featured,\n  signupCta{label, href},\n  coverImage{alt, hotspot, crop, "asset": asset->{_id, url, metadata{lqip, dimensions}}},\n  body[]{\n    ...,\n    _type == "image" => {alt, hotspot, crop, "asset": asset->{_id, url, metadata{lqip, dimensions}}}\n  }\n}': NEWS_ARTICLE_QUERY_RESULT;
     '*[_type == "newsArticle" && defined(slug.current)].slug.current': NEWS_SLUGS_QUERY_RESULT;
-    '*[_id == "siteSettings"][0]{\n  mainNav[]{_key, label, href},\n  headerSecondaryCta{label, href},\n  headerPrimaryCta{label, href},\n  seasonalHeader{enabled, "url": image.asset->url, "alt": image.alt, "width": image.asset->metadata.dimensions.width, "height": image.asset->metadata.dimensions.height},\n  announcement{enabled, text, linkLabel, link},\n  footerTagline,\n  footerColumns[]{_key, title, links[]{_key, label, href}},\n  contactTitle,\n  "locations": *[_type == "location"] | order(sortOrder asc, name asc){\n    _id, name, street, city, mapsUrl\n  },\n  email,\n  phone,\n  socialLinks[]{_key, label, href},\n  legalLinks[]{_key, label, href},\n  copyright,\n  stickyBarCta{label, href},\n  stickyBarMicrocopy,\n  defaultSeo{title, description, ogImage{"asset": asset->{url}}}\n}': SETTINGS_QUERY_RESULT;
+    '*[_id == "siteSettings"][0]{\n  mainNav[]{_key, label, href},\n  headerSecondaryCta{label, href},\n  headerPrimaryCta{label, href},\n  seasonalHeader{enabled, smallScreen, "url": image.asset->url, "alt": image.alt, "width": image.asset->metadata.dimensions.width, "height": image.asset->metadata.dimensions.height},\n  announcement{enabled, text, linkLabel, link},\n  footerTagline,\n  footerColumns[]{_key, title, links[]{_key, label, href}},\n  contactTitle,\n  "locations": *[_type == "location"] | order(sortOrder asc, name asc){\n    _id, name, street, city, mapsUrl\n  },\n  email,\n  phone,\n  socialLinks[]{_key, label, href},\n  legalLinks[]{_key, label, href},\n  copyright,\n  stickyBarCta{label, href},\n  stickyBarMicrocopy,\n  defaultSeo{title, description, ogImage{"asset": asset->{url}}}\n}': SETTINGS_QUERY_RESULT;
   }
 }

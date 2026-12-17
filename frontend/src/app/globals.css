@@ -89,31 +89,6 @@
   }
 }
 
-/* Seizoensheader (3810 × 210) helemaal bovenaan: meeschalend met de breedte,
-   minstens 32px hoog (op mobiel valt een stukje van de zijkanten weg), hooguit 72px.
-   Telt mee in de headerhoogte, net als de aankondigingsbalk. */
-:root {
-  --seasonal-h: clamp(32px, 5.5vw, 72px);
-}
-
-:root:has([data-seasonal-header]) {
-  --header-h: calc(66px + var(--seasonal-h));
-}
-
-:root:has([data-seasonal-header]):has([data-announcement-bar]) {
-  --header-h: calc(106px + var(--seasonal-h));
-}
-
-@media (min-width: 1024px) {
-  :root:has([data-seasonal-header]) {
-    --header-h: calc(100px + var(--seasonal-h));
-  }
-
-  :root:has([data-seasonal-header]):has([data-announcement-bar]) {
-    --header-h: calc(140px + var(--seasonal-h));
-  }
-}
-
 /* Base */
 html {
   scroll-behavior: smooth;

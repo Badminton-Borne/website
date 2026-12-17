@@ -214,7 +214,7 @@ export const SETTINGS_QUERY = defineQuery(`*[_id == "siteSettings"][0]{
   mainNav[]{_key, label, href},
   headerSecondaryCta{label, href},
   headerPrimaryCta{label, href},
-  seasonalHeader{enabled, "url": image.asset->url, "alt": image.alt, "width": image.asset->metadata.dimensions.width, "height": image.asset->metadata.dimensions.height},
+  seasonalHeader{enabled, smallScreen, "url": image.asset->url, "alt": image.alt, "width": image.asset->metadata.dimensions.width, "height": image.asset->metadata.dimensions.height},
   announcement{enabled, text, linkLabel, link},
   footerTagline,
   footerColumns[]{_key, title, links[]{_key, label, href}},
