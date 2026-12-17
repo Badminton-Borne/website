@@ -24,6 +24,8 @@ export function SiteHeader({ settings, locale }: SiteHeaderProps) {
   const secondary = settings.headerSecondaryCta;
   const announcement = settings.announcement;
   const showAnnouncement = Boolean(announcement?.enabled && announcement?.text);
+  const seasonal = settings.seasonalHeader;
+  const showSeasonal = Boolean(seasonal?.enabled && seasonal?.url);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -64,6 +66,21 @@ export function SiteHeader({ settings, locale }: SiteHeaderProps) {
           : "border-b border-transparent bg-transparent"
       }`}
     >
+      {/* Seizoensheader (kerst, Pasen …): sitewide aan/uit via Sanity, Site-instellingen */}
+      {showSeasonal && (
+        <div data-seasonal-header className="h-(--seasonal-h) overflow-hidden bg-navy-900">
+          {/* eslint-disable-next-line @next/next/no-img-element -- SVG van cdn.sanity.io, as-is */}
+          <img
+            src={seasonal!.url!}
+            alt={seasonal!.alt ?? ""}
+            aria-hidden={seasonal!.alt ? undefined : true}
+            width={seasonal!.width ?? 3810}
+            height={seasonal!.height ?? 210}
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+      )}
       {/* Aankondigingsbalk (artboard 4b, variant B) — sitewide aan/uit via Sanity */}
       {showAnnouncement && (
         <div

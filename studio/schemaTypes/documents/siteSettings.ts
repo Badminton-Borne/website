@@ -8,12 +8,49 @@ export const siteSettings = defineType({
   icon: CogIcon,
   groups: [
     {name: 'header', title: 'Header', default: true},
+    {name: 'seasonal', title: 'Seizoensheader'},
     {name: 'announcement', title: 'Aankondigingsbalk'},
     {name: 'footer', title: 'Footer'},
     {name: 'mobile', title: 'Mobiele CTA-balk'},
     {name: 'seo', title: 'Standaard SEO'},
   ],
   fields: [
+    // Seizoensheader (kerst, Pasen, zomer): brede afbeeldingsstrook helemaal bovenaan, op alle pagina's
+    defineField({
+      name: 'seasonalHeader',
+      title: 'Seizoensheader',
+      description:
+        'Brede afbeelding helemaal bovenaan elke pagina, bv. een kerstheader. Formaat 3810 × 210 px (SVG of PNG). Op kleine schermen valt een stukje van de zijkanten weg; zet het belangrijkste in het midden.',
+      type: 'object',
+      group: 'seasonal',
+      fields: [
+        defineField({
+          name: 'enabled',
+          title: 'Tonen',
+          type: 'boolean',
+          initialValue: false,
+        }),
+        defineField({
+          name: 'image',
+          title: 'Afbeelding',
+          type: 'image',
+          options: {accept: 'image/svg+xml,image/png,image/jpeg,image/webp'},
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alt-tekst',
+              description: 'Leeg laten als de afbeelding alleen versiering is',
+              type: 'string',
+            }),
+          ],
+          validation: (rule) =>
+            rule.custom((image, context) => {
+              const parent = context.parent as {enabled?: boolean} | undefined
+              return parent?.enabled && !image?.asset ? 'Kies een afbeelding, of zet Tonen uit' : true
+            }),
+        }),
+      ],
+    }),
     // Aankondigingsbalk (sitewide, boven de header)
     defineField({
       name: 'announcement',
