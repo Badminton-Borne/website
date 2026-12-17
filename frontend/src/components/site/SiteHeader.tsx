@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandButton } from "@/components/ui/BrandButton";
 import { localizeHref } from "@/lib/links";
-import type { SiteSettingsData } from "@/sanity/types";
+import type { SeasonalSmallStyle, SiteSettingsData } from "@/sanity/types";
+
+const noSubscribe = () => () => {};
 
 interface SiteHeaderProps {
   settings: SiteSettingsData;
@@ -26,6 +28,17 @@ export function SiteHeader({ settings, locale }: SiteHeaderProps) {
   const showAnnouncement = Boolean(announcement?.enabled && announcement?.text);
   const seasonal = settings.seasonalHeader;
   const showSeasonal = Boolean(seasonal?.enabled && seasonal?.url);
+  // Hoe de seizoensheader zich op kleine schermen gedraagt (Studio-keuze).
+  // Alleen voor het bekijken van een preview: ?seizoen=vol|zacht|verborgen wint van Sanity.
+  const smallOverride = useSyncExternalStore(
+    noSubscribe,
+    () => {
+      const v = new URLSearchParams(window.location.search).get("seizoen");
+      return v === "vol" || v === "zacht" || v === "verborgen" ? v : null;
+    },
+    () => null,
+  );
+  const smallStyle: SeasonalSmallStyle = smallOverride ?? seasonal?.smallScreen ?? "vol";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -66,21 +79,6 @@ export function SiteHeader({ settings, locale }: SiteHeaderProps) {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      {/* Seizoensheader (kerst, Pasen …): sitewide aan/uit via Sanity, Site-instellingen */}
-      {showSeasonal && (
-        <div data-seasonal-header className="h-(--seasonal-h) overflow-hidden bg-navy-900">
-          {/* eslint-disable-next-line @next/next/no-img-element -- SVG van cdn.sanity.io, as-is */}
-          <img
-            src={seasonal!.url!}
-            alt={seasonal!.alt ?? ""}
-            aria-hidden={seasonal!.alt ? undefined : true}
-            width={seasonal!.width ?? 3810}
-            height={seasonal!.height ?? 210}
-            fetchPriority="high"
-            className="h-full w-full object-cover object-center"
-          />
-        </div>
-      )}
       {/* Aankondigingsbalk (artboard 4b, variant B) — sitewide aan/uit via Sanity */}
       {showAnnouncement && (
         <div
@@ -100,7 +98,44 @@ export function SiteHeader({ settings, locale }: SiteHeaderProps) {
           )}
         </div>
       )}
-      <div className="flex items-center justify-between gap-6 px-5 py-3.5 lg:px-12 lg:py-[18px]">
+      <div className="relative">
+      {/* Seizoensheader (kerst, Pasen …) als achtergrond van de menubalk.
+          Laagvolgorde van achter naar voor: doorzichtige/blur-laag van <header>,
+          deze afbeelding, dan logo + menu + knoppen. Twee helften: de linkerkant
+          van de afbeelding hangt links, de rechterkant rechts, zodat de versiering
+          op elk scherm aan de randen blijft. */}
+      {showSeasonal && (
+        <div
+          data-seasonal-header
+          data-small={smallStyle}
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 flex overflow-hidden bg-navy-900 ${
+            smallStyle === "zacht"
+              ? "opacity-45 lg:opacity-100"
+              : smallStyle === "verborgen"
+                ? "hidden lg:flex"
+                : ""
+          }`}
+        >
+          <div
+            className="h-full w-1/2 bg-no-repeat"
+            style={{
+              backgroundImage: `url(${seasonal!.url})`,
+              backgroundSize: "auto 100%",
+              backgroundPosition: "left top",
+            }}
+          />
+          <div
+            className="h-full w-1/2 bg-no-repeat"
+            style={{
+              backgroundImage: `url(${seasonal!.url})`,
+              backgroundSize: "auto 100%",
+              backgroundPosition: "right top",
+            }}
+          />
+        </div>
+      )}
+      <div className="relative flex items-center justify-between gap-6 px-5 py-3.5 lg:px-12 lg:py-[18px]">
         <Link
           href={localizeHref("/", locale)}
           className="shrink-0"
@@ -161,6 +196,7 @@ export function SiteHeader({ settings, locale }: SiteHeaderProps) {
           <span className="h-[2.5px] w-6 rounded-full bg-white" />
           <span className="h-[2.5px] w-4 rounded-full bg-lime-400" />
         </button>
+      </div>
       </div>
     </header>
 
