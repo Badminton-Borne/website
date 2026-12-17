@@ -166,7 +166,15 @@ export function SiteHeader({ settings, locale }: SiteHeaderProps) {
                 isActive(localizeHref(item.href, locale)) ? "page" : undefined
               }
             >
-              {item.label}
+              {showSeasonal ? (
+                // Over de seizoensheader: klein achtergrondje voor leesbaarheid. Inline +
+                // negatieve marge, dus de plek en de afstand van de items blijven gelijk.
+                <span className="-mx-1.5 rounded-md bg-navy-900/75 px-1.5 py-1 [box-decoration-break:clone] backdrop-blur-[2px]">
+                  {item.label}
+                </span>
+              ) : (
+                item.label
+              )}
             </Link>
           ))}
         </nav>
